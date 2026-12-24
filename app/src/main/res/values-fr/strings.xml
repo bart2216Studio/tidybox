@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Tidybox</string>
+    <string name="web_lang">fr</string>
+
+    <string name="tab_clean">Nettoyer</string>
+    <string name="tab_convert">Convertir</string>
+    <string name="tab_share">Partager</string>
+
+    <string name="folder_label">Dossier de sortie</string>
+    <string name="folder_none">Non défini</string>
+    <string name="change">Changer</string>
+    <string name="no_folder">Choisissez d\'abord un dossier de sortie.</string>
+
+    <string name="choose_photos">Choisir des photos</string>
+    <string name="choose_images">Choisir des images</string>
+    <string name="choose_files">Ajouter des fichiers à partager</string>
+    <string name="clear">Vider</string>
+    <string name="selected_n">%d sélectionné(s)</string>
+    <string name="working">Traitement… %1$d/%2$d</string>
+    <string name="done_n">Terminé : %1$d réussi(s), %2$d échec(s)</string>
+    <string name="unsupported">format non pris en charge</string>
+
+    <string name="clean_title">Nettoyeur de photos</string>
+    <string name="clean_desc">Supprime la position GPS, le modèle d\'appareil, la date et autres données cachées. Les fichiers JPEG et PNG sont nettoyés sans aucune perte de qualité.</string>
+    <string name="scan_summary">%2$d avec position GPS · %3$d avec d\'autres métadonnées</string>
+    <string name="clean_run">Nettoyer et enregistrer</string>
+    <string name="removed">Supprimé : %s</string>
+    <string name="nothing_found">aucune métadonnée trouvée</string>
+    <string name="meta_gps">position GPS</string>
+    <string name="meta_camera">appareil</string>
+    <string name="meta_date">date</string>
+    <string name="meta_other">autres données</string>
+
+    <string name="convert_title">Convertisseur et compresseur</string>
+    <string name="convert_desc">Convertissez, redimensionnez et compressez des images, ou fusionnez-les en un seul PDF. Les fichiers produits ne contiennent aucune métadonnée.</string>
+    <string name="format_label">Format</string>
+    <string name="quality">Qualité : %d %%</string>
+    <string name="max_side">Plus grand côté (px)</string>
+    <string name="original">Original</string>
+    <string name="pdf_hint">Pour le PDF, les pages sont limitées à 1600 px.</string>
+    <string name="convert_run">Convertir</string>
+
+    <string name="share_title">Transfert Wi-Fi</string>
+    <string name="share_desc">Envoyez des fichiers vers un appareil du même Wi-Fi via son navigateur, ou recevez-en. Sans cloud ni compte.</string>
+    <string name="files_n">%d fichier(s) à partager</string>
+    <string name="start_server">Démarrer le serveur</string>
+    <string name="stop_server">Arrêter le serveur</string>
+    <string name="open_address">Ouvrez cette adresse dans un navigateur</string>
+    <string name="pin_label">Code PIN</string>
+    <string name="keep_open">Gardez l\'application ouverte et l\'écran allumé pendant le transfert. Le trafic n\'est pas chiffré (HTTP) : utilisez uniquement un Wi-Fi de confiance.</string>
+    <string name="no_wifi">Aucun Wi-Fi ni point d\'accès trouvé. Connectez-vous d\'abord à un réseau.</string>
+    <string name="server_error">Impossible de démarrer le serveur : %s</string>
+
+    <string name="web_download">Télécharger depuis le téléphone</string>
+    <string name="web_upload">Envoyer vers le téléphone</string>
+    <string name="web_none">Aucun fichier partagé</string>
+    <string name="web_drop">Déposez des fichiers ici ou touchez pour choisir</string>
+    <string name="web_done">Terminé</string>
+    <string name="web_fail">Échec</string>
+    <string name="web_login">Saisissez le code PIN affiché sur le téléphone</string>
+    <string name="web_unlock">Déverrouiller</string>
+    <string name="web_wrong">PIN incorrect</string>
+    <string name="web_locked">Trop d\'essais, patientez une minute</string>
+
+    <string name="log_login">Connecté : %s</string>
+    <string name="log_badpin">PIN incorrect depuis %s</string>
+    <string name="log_up">Reçu : %s</string>
+    <string name="log_down">Envoyé : %s</string>
+</resources>

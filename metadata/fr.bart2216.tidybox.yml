@@ -1,0 +1,25 @@
+Categories:
+  - Graphics
+  - Security
+License: MIT
+AuthorName: bart_2216 Studio
+SourceCode: https://github.com/bart2216Studio/Tidybox
+IssueTracker: https://github.com/bart2216Studio/Tidybox/issues
+
+AutoName: Tidybox
+
+RepoType: git
+Repo: https://github.com/bart2216Studio/Tidybox.git
+
+Builds:
+  - versionName: 1.0.0
+    versionCode: 1
+    commit: v1.0.0
+    subdir: app
+    gradle:
+      - yes
+
+AutoUpdateMode: Version
+UpdateCheckMode: Tags
+CurrentVersion: 1.0.0
+CurrentVersionCode: 1

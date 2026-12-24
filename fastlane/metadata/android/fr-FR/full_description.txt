@@ -1,0 +1,7 @@
+Tidybox réunit trois outils pratiques, 100 % hors cloud, sans pub, sans pistage, sans compte :
+
+• Nettoyeur de photos : supprime GPS, modèle d'appareil, date et autres métadonnées. JPEG et PNG sont nettoyés sans perte de qualité.
+• Convertisseur / compresseur : JPEG, PNG, WebP, ou fusion en PDF, avec réglage de la qualité et de la taille.
+• Transfert Wi-Fi : envoyez ou recevez des fichiers avec n'importe quel navigateur du même réseau, protégé par un code PIN.
+
+Interface sombre, disponible en anglais et en français. Le trafic du transfert Wi-Fi est en HTTP (non chiffré) : utilisez un réseau de confiance.

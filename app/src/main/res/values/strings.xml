@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Tidybox</string>
+    <string name="web_lang">en</string>
+
+    <string name="tab_clean">Clean</string>
+    <string name="tab_convert">Convert</string>
+    <string name="tab_share">Share</string>
+
+    <string name="folder_label">Output folder</string>
+    <string name="folder_none">Not set</string>
+    <string name="change">Change</string>
+    <string name="no_folder">Choose an output folder first.</string>
+
+    <string name="choose_photos">Choose photos</string>
+    <string name="choose_images">Choose images</string>
+    <string name="choose_files">Add files to share</string>
+    <string name="clear">Clear</string>
+    <string name="selected_n">%d selected</string>
+    <string name="working">Working… %1$d/%2$d</string>
+    <string name="done_n">Done: %1$d ok, %2$d failed</string>
+    <string name="unsupported">unsupported format</string>
+
+    <string name="clean_title">Photo cleaner</string>
+    <string name="clean_desc">Removes GPS position, camera model, date and other hidden data. JPEG and PNG files are cleaned without any quality loss.</string>
+    <string name="scan_summary">%2$d with GPS location · %3$d with other metadata</string>
+    <string name="clean_run">Clean &amp; save</string>
+    <string name="removed">Removed: %s</string>
+    <string name="nothing_found">no metadata found</string>
+    <string name="meta_gps">GPS location</string>
+    <string name="meta_camera">camera</string>
+    <string name="meta_date">date</string>
+    <string name="meta_other">other data</string>
+
+    <string name="convert_title">Converter &amp; compressor</string>
+    <string name="convert_desc">Convert, resize and compress images, or merge them into one PDF. Output files contain no metadata.</string>
+    <string name="format_label">Format</string>
+    <string name="quality">Quality: %d%%</string>
+    <string name="max_side">Longest side (px)</string>
+    <string name="original">Original</string>
+    <string name="pdf_hint">For PDF, pages are limited to 1600 px.</string>
+    <string name="convert_run">Convert</string>
+
+    <string name="share_title">Wi-Fi transfer</string>
+    <string name="share_desc">Send files to any device on the same Wi-Fi through its web browser, or receive files from it. No cloud, no account.</string>
+    <string name="files_n">%d file(s) to share</string>
+    <string name="start_server">Start server</string>
+    <string name="stop_server">Stop server</string>
+    <string name="open_address">Open this address in a browser</string>
+    <string name="pin_label">PIN code</string>
+    <string name="keep_open">Keep this app open and the screen on during the transfer. Traffic is not encrypted (HTTP): use only a Wi-Fi network you trust.</string>
+    <string name="no_wifi">No Wi-Fi or hotspot found. Connect to a network first.</string>
+    <string name="server_error">Could not start the server: %s</string>
+
+    <string name="web_download">Download from phone</string>
+    <string name="web_upload">Send to phone</string>
+    <string name="web_none">No files shared</string>
+    <string name="web_drop">Drop files here or tap to choose</string>
+    <string name="web_done">Done</string>
+    <string name="web_fail">Failed</string>
+    <string name="web_login">Enter the PIN shown on the phone</string>
+    <string name="web_unlock">Unlock</string>
+    <string name="web_wrong">Wrong PIN</string>
+    <string name="web_locked">Too many attempts, wait one minute</string>
+
+    <string name="log_login">Connected: %s</string>
+    <string name="log_badpin">Wrong PIN from %s</string>
+    <string name="log_up">Received: %s</string>
+    <string name="log_down">Sent: %s</string>
+</resources>

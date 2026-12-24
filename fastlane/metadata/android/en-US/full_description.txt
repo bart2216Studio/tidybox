@@ -1,0 +1,7 @@
+Tidybox bundles three practical tools, fully offline, with no ads, no tracking and no account:
+
+• Photo cleaner: removes GPS, camera model, date and other metadata. JPEG and PNG are cleaned with no quality loss.
+• Converter / compressor: JPEG, PNG, WebP, or merge into a PDF, with quality and size controls.
+• Wi-Fi transfer: send or receive files with any browser on the same network, protected by a PIN code.
+
+Dark interface, available in English and French. Wi-Fi transfer traffic uses HTTP (not encrypted): use a network you trust.
