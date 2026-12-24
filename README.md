@@ -14,11 +14,5 @@ Open in Android Studio, or run `./gradlew assembleRelease` (Gradle 8.7, AGP 8.5.
 - Files are read/written through Android's folder picker (no storage permission).
 - Cleaning: JPEG/PNG are stripped losslessly (EXIF, XMP, IPTC, comments, thumbnails, trailing data).
 
-## Publish on F-Droid
-1. Push to GitHub/GitLab and tag `v1.0.0`.
-2. Replace `VOTRE_COMPTE` in `metadata/fr.bart2216.tidybox.yml`.
-3. Open a merge request on https://gitlab.com/fdroid/fdroiddata with that file.
-4. `fastlane/` provides descriptions, changelogs and icon.
-
 License: MIT.
 # tidybox
