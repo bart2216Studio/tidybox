@@ -21,3 +21,4 @@ Open in Android Studio, or run `./gradlew assembleRelease` (Gradle 8.7, AGP 8.5.
 4. `fastlane/` provides descriptions, changelogs and icon.
 
 License: MIT.
+# tidybox
