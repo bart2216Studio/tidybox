@@ -3,23 +3,25 @@ Categories:
   - Security
 License: MIT
 AuthorName: bart_2216 Studio
-SourceCode: https://github.com/bart2216Studio/Tidybox
-IssueTracker: https://github.com/bart2216Studio/Tidybox/issues
-
-AutoName: Tidybox
-
+SourceCode: https://github.com/bart2216Studio/tidybox
+IssueTracker: https://github.com/bart2216Studio/tidybox/issues
+Summary: Photo cleaner, image converter/compressor, and local Wi-Fi file transfer
+Description: |-
+  Android app (Java, zero dependency) offering photo cleaning (lossless stripping
+  of EXIF, XMP, IPTC, comments, thumbnails and trailing data on JPEG/PNG), image
+  conversion/compression, and local Wi-Fi file transfer with a session PIN.
+  Features a dark UI, English and French support, and no ads, tracking, or account.
 RepoType: git
-Repo: https://github.com/bart2216Studio/Tidybox.git
-
+Repo: https://github.com/bart2216Studio/tidybox.git
 Builds:
   - versionName: 1.0.0
     versionCode: 1
-    commit: v1.0.0
+    commit: b3c1311f6ba5c25340f63cd0013c3bc74e226147
     subdir: app
     gradle:
       - yes
-
 AutoUpdateMode: Version
 UpdateCheckMode: Tags
 CurrentVersion: 1.0.0
 CurrentVersionCode: 1
+
