@@ -30,10 +30,11 @@ import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
+import java.util.concurrent.atomic.AtomicInteger;
 
 /**
- * Minimal LAN-only HTTP server: PIN login, session cookie, download of shared files,
- * streaming upload into the chosen output folder.
+ * Minimal LAN-only HTTP server: PIN or one-time QR login, session cookie, download of shared files,
+ * streaming upload into the chosen output folder, automatic stop after inactivity.
  */
 final class WebServer {
 
@@ -56,6 +57,12 @@ final class WebServer {
         Uri outTree();
         ContentResolver resolver();
         void log(String line);
+        /** dir: "up" (received by the phone) or "down" (sent by the phone). */
+        void transfer(String dir, String name, long size, String client);
+        /** The idle timeout stopped the server. */
+        void expired(int minutes);
+        /** The one-time QR token was just used: a new one should be shown. */
+        void qrUsed();
     }
 
     private static final long MAX_UPLOAD = 4L * 1024 * 1024 * 1024;
@@ -71,6 +78,10 @@ final class WebServer {
     private int port;
     private int failures;
     private long lockUntil;
+    private volatile String qrToken;
+    private volatile long lastActivity;
+    private long idleMs;
+    private final AtomicInteger inflight = new AtomicInteger();
 
     WebServer(Host host) {
         this.host = host;
@@ -81,7 +92,21 @@ final class WebServer {
 
     int port() { return port; }
 
-    void start(InetAddress a) throws IOException {
+    /** URL to encode in the QR code; the embedded token logs in once, then is replaced. */
+    String qrUrl() { return "http://" + addr + ":" + port + "/?t=" + qrToken; }
+
+    String newQrToken() {
+        byte[] tok = new byte[12];
+        rnd.nextBytes(tok);
+        qrToken = hex(tok);
+        return qrToken;
+    }
+
+    private void touch() { lastActivity = System.currentTimeMillis(); }
+
+    /** idleMs &lt;= 0 disables the inactivity timeout. */
+    void start(InetAddress a, long idleMs) throws IOException {
+        this.idleMs = idleMs;
         addr = a.getHostAddress();
         for (int p = 8080; p < 8100 && ss == null; p++) {
             try {
@@ -94,6 +119,21 @@ final class WebServer {
         if (ss == null) throw new IOException("no free port");
         pool = Executors.newFixedThreadPool(6);
         running = true;
+        newQrToken();
+        touch();
+        if (idleMs > 0) {
+            Thread w = new Thread(() -> {
+                while (running) {
+                    try { Thread.sleep(5000); } catch (InterruptedException e) { return; }
+                    if (running && inflight.get() == 0 && System.currentTimeMillis() - lastActivity > this.idleMs) {
+                        host.expired((int) (this.idleMs / 60000L));
+                        return;
+                    }
+                }
+            }, "tidybox-idle");
+            w.setDaemon(true);
+            w.start();
+        }
         Thread t = new Thread(() -> {
             while (running) {
                 try {
@@ -160,6 +200,7 @@ final class WebServer {
     }
 
     private void handle(Socket s) {
+        inflight.incrementAndGet();
         try {
             InetAddress ra = s.getInetAddress();
             if (!(ra.isSiteLocalAddress() || ra.isLinkLocalAddress() || ra.isLoopbackAddress())) return;
@@ -172,10 +213,13 @@ final class WebServer {
             out.flush();
         } catch (Exception ignored) {
         } finally {
+            inflight.decrementAndGet();
             try { s.close(); } catch (IOException ignored) { }
         }
     }
 
+    // Only logins, page loads and transfers count as activity (not the page's 5 s file-list refresh),
+    // so an open but idle browser tab cannot keep the server alive.
     private void route(Req r, InputStream in, OutputStream out, String client, Socket s) throws IOException {
         String hostHdr = r.h.get("host");
         if (hostHdr == null || !hostHdr.equals(addr + ":" + port)) { text(out, 400, "Bad request"); return; }
@@ -183,10 +227,14 @@ final class WebServer {
         boolean post = r.method.equals("POST");
         if (!get && !post) { text(out, 405, "Method not allowed"); return; }
 
-        if (post && r.path.equals("/login")) { login(r, in, out, client); return; }
+        if (post && r.path.equals("/login")) { touch(); login(r, in, out, client); return; }
+
+        String qt = get && r.path.equals("/") ? param(r.query, "t") : null;
+        if (qt != null) { touch(); qrLogin(qt, out, client); return; }
 
         boolean authed = authed(r);
         if (get && r.path.equals("/")) {
+            touch();
             if (authed) mainPage(out); else loginPage(out, 200, "");
             return;
         }
@@ -197,12 +245,16 @@ final class WebServer {
             int idx;
             try { idx = Integer.parseInt(r.path.substring(4)); } catch (NumberFormatException e) { text(out, 404, "Not found"); return; }
             s.setSoTimeout(60000);
+            touch();
             download(out, idx, client);
+            touch();
             return;
         }
         if (post && r.path.equals("/up")) {
             s.setSoTimeout(60000);
+            touch();
             upload(r, in, out, client);
+            touch();
             return;
         }
         text(out, 404, "Not found");
@@ -258,6 +310,24 @@ final class WebServer {
         }
     }
 
+    private void qrLogin(String given, OutputStream out, String client) throws IOException {
+        boolean ok;
+        synchronized (this) {
+            String cur = qrToken;
+            ok = cur != null && MessageDigest.isEqual(cur.getBytes(StandardCharsets.UTF_8), given.getBytes(StandardCharsets.UTF_8));
+            if (ok) qrToken = null;   // one-time
+        }
+        if (!ok) { loginPage(out, 403, host.str(R.string.web_qr_used)); return; }
+        byte[] tok = new byte[16];
+        rnd.nextBytes(tok);
+        String sid = hex(tok);
+        sessions.add(sid);
+        host.log(host.strf(R.string.log_login, client));
+        host.qrUsed();
+        send(out, 303, "text/plain; charset=utf-8", new byte[0],
+                "Location: /", "Set-Cookie: sid=" + sid + "; Path=/; HttpOnly; SameSite=Strict");
+    }
+
     // ------------------------------------------------------------------ files
 
     private void files(OutputStream out) throws IOException {
@@ -303,6 +373,7 @@ final class WebServer {
             while ((n = in.read(buf)) > 0) out.write(buf, 0, n);
             out.flush();
             host.log(host.strf(R.string.log_down, it.name));
+            host.transfer("down", it.name, it.size, client);
         } finally {
             try { in.close(); } catch (IOException ignored) { }
         }
@@ -337,6 +408,7 @@ final class WebServer {
                 os.close();
             }
             host.log(host.strf(R.string.log_up, name));
+            host.transfer("up", name, len, client);
             text(out, 200, "OK");
         } catch (Exception e) {
             if (doc != null) {
@@ -355,6 +427,7 @@ final class WebServer {
             + "ul{list-style:none;padding:0;margin:0}li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 12px;padding:10px 0;border-bottom:1px solid #2a2f39}"
             + "li:last-child{border-bottom:0}a{color:#4dd6a4;word-break:break-all}.s{color:#9aa0a9;white-space:nowrap}"
             + "#drop{border:2px dashed #2a2f39;border-radius:14px;padding:28px;text-align:center;color:#9aa0a9;cursor:pointer}"
+            + "#drop.over{border-color:#4dd6a4;color:#4dd6a4}"
             + "#pick{display:none}progress{width:100%;accent-color:#4dd6a4}em{color:#9aa0a9;font-style:normal}"
             + "input[name=pin]{width:100%;box-sizing:border-box;background:#20242c;color:#e8eaed;border:1px solid #2a2f39;border-radius:12px;padding:14px;font-size:22px;letter-spacing:6px;text-align:center}"
             + "button{margin-top:12px;width:100%;background:#4dd6a4;color:#0e1013;border:0;border-radius:12px;padding:14px;font-weight:700;font-size:16px}"
@@ -374,7 +447,8 @@ final class WebServer {
             + "x.onload=()=>{st.textContent=x.status===200?T.done:T.fail;res()};x.onerror=()=>{st.textContent=T.fail;res()};x.send(file)})}"
             + "async function upAll(fs){for(const f of Array.from(fs))await up(f)}"
             + "$('drop').onclick=()=>$('pick').click();$('pick').onchange=()=>{upAll($('pick').files);$('pick').value=''};"
-            + "$('drop').ondragover=e=>e.preventDefault();$('drop').ondrop=e=>{e.preventDefault();upAll(e.dataTransfer.files)};"
+            + "$('drop').ondragover=e=>{e.preventDefault();$('drop').classList.add('over')};$('drop').ondragleave=()=>$('drop').classList.remove('over');"
+            + "$('drop').ondrop=e=>{e.preventDefault();$('drop').classList.remove('over');upAll(e.dataTransfer.files)};"
             + "load();setInterval(load,5000)})();";
 
     private void loginPage(OutputStream out, int code, String error) throws IOException {
