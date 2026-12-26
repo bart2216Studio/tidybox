@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:shortcutId="clean"
+        android:enabled="true"
+        android:icon="@drawable/sc_clean"
+        android:shortcutShortLabel="@string/sc_clean_short"
+        android:shortcutLongLabel="@string/sc_clean_long">
+        <intent
+            android:action="fr.bart2216.tidybox.OPEN_TAB"
+            android:targetClass="fr.bart2216.tidybox.MainActivity"
+            android:targetPackage="fr.bart2216.tidybox">
+            <extra android:name="tab" android:value="clean" />
+        </intent>
+    </shortcut>
+    <shortcut
+        android:shortcutId="convert"
+        android:enabled="true"
+        android:icon="@drawable/sc_convert"
+        android:shortcutShortLabel="@string/sc_convert_short"
+        android:shortcutLongLabel="@string/sc_convert_long">
+        <intent
+            android:action="fr.bart2216.tidybox.OPEN_TAB"
+            android:targetClass="fr.bart2216.tidybox.MainActivity"
+            android:targetPackage="fr.bart2216.tidybox">
+            <extra android:name="tab" android:value="convert" />
+        </intent>
+    </shortcut>
+    <shortcut
+        android:shortcutId="share"
+        android:enabled="true"
+        android:icon="@drawable/sc_share"
+        android:shortcutShortLabel="@string/sc_share_short"
+        android:shortcutLongLabel="@string/sc_share_long">
+        <intent
+            android:action="fr.bart2216.tidybox.OPEN_TAB"
+            android:targetClass="fr.bart2216.tidybox.MainActivity"
+            android:targetPackage="fr.bart2216.tidybox">
+            <extra android:name="tab" android:value="share" />
+        </intent>
+    </shortcut>
+</shortcuts>
