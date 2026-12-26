@@ -22,7 +22,7 @@
     <string name="unsupported">unsupported format</string>
 
     <string name="clean_title">Photo cleaner</string>
-    <string name="clean_desc">Removes GPS position, camera model, date and other hidden data. JPEG and PNG files are cleaned without any quality loss.</string>
+    <string name="clean_desc">Removes GPS position, camera model, date and other hidden data from photos and videos. JPEG, PNG and MP4/MOV files are cleaned without any quality loss.</string>
     <string name="scan_summary">%2$d with GPS location · %3$d with other metadata</string>
     <string name="clean_run">Clean &amp; save</string>
     <string name="removed">Removed: %s</string>
@@ -33,7 +33,7 @@
     <string name="meta_other">other data</string>
 
     <string name="convert_title">Converter &amp; compressor</string>
-    <string name="convert_desc">Convert, resize and compress images, or merge them into one PDF. Output files contain no metadata.</string>
+    <string name="convert_desc">Convert, resize and compress images (HEIC from iPhone included), or merge them into one PDF. Output files contain no metadata.</string>
     <string name="format_label">Format</string>
     <string name="quality">Quality: %d%%</string>
     <string name="max_side">Longest side (px)</string>
@@ -67,4 +67,77 @@
     <string name="log_badpin">Wrong PIN from %s</string>
     <string name="log_up">Received: %s</string>
     <string name="log_down">Sent: %s</string>
+
+    <!-- 2.0 -->
+    <string name="tab_stats">Stats</string>
+    <string name="choose_media">Choose photos &amp; videos</string>
+    <string name="details_show">Show metadata details</string>
+    <string name="details_hide">Hide metadata details</string>
+    <string name="detail_before">Before</string>
+    <string name="detail_after">After</string>
+    <string name="detail_after_none">no personal metadata</string>
+    <string name="detail_more">… +%d more file(s)</string>
+    <string name="report_clean">Report: %1$d file(s) cleaned · %2$s of metadata removed · %3$d failed</string>
+    <string name="reencoded">re-encoded (format cannot be cleaned losslessly)</string>
+    <string name="lbl_gps">GPS location</string>
+    <string name="lbl_make">Make</string>
+    <string name="lbl_model">Model</string>
+    <string name="lbl_date">Date</string>
+    <string name="lbl_software">Software</string>
+    <string name="lbl_artist">Author</string>
+    <string name="lbl_copyright">Copyright</string>
+    <string name="lbl_comment">Comment</string>
+    <string name="lbl_description">Description</string>
+    <string name="lbl_id">Unique ID</string>
+    <string name="lbl_thumb">Embedded thumbnail</string>
+    <string name="video_ok">video</string>
+
+    <string name="custom_size">Custom size (px)</string>
+    <string name="custom_size_hint">e.g. 1000 or 1280x720</string>
+    <string name="custom_size_help">Fits inside the size, ratio kept. Overrides the presets above when filled.</string>
+    <string name="custom_size_invalid">Invalid size. Use 1000 or 1280x720.</string>
+    <string name="rename_label">Output name pattern</string>
+    <string name="rename_hint">e.g. IMG_###</string>
+    <string name="rename_help">### = counter (001, 002…). {name} = original name. Empty = original name + _conv.</string>
+    <string name="conv_total">Total: %1$s → %2$s (%3$s)</string>
+    <string name="heic_unsupported">HEIC is not supported by this Android version (Android 9 or newer needed)</string>
+
+    <string name="qr_label">Scan with the other device\'s camera to connect (no URL or PIN to type)</string>
+    <string name="qr_note">The QR code works once, then a new one appears. Show it only to your own devices.</string>
+    <string name="idle_label">Stop the server after inactivity</string>
+    <string name="idle_off">Off</string>
+    <string name="idle_min">%d min</string>
+    <string name="idle_hint">Applies the next time you start the server.</string>
+    <string name="server_expired">Server stopped after %d min without activity.</string>
+    <string name="history_title">Recent transfers</string>
+    <string name="history_empty">No transfer yet. The history stays on this phone.</string>
+    <string name="history_clear">Clear history</string>
+    <string name="hist_in">Received</string>
+    <string name="hist_out">Sent</string>
+    <string name="web_qr_used">This QR code was already used. Enter the PIN instead.</string>
+
+    <string name="share_to_title">What to do with %d file(s)?</string>
+    <string name="act_clean">Clean metadata</string>
+    <string name="act_convert">Convert / compress</string>
+    <string name="act_share">Share over Wi-Fi</string>
+    <string name="no_image">No image in the selection.</string>
+
+    <string name="stats_title">Statistics</string>
+    <string name="stats_desc">Counted on this phone only. Nothing is sent anywhere.</string>
+    <string name="stat_cleaned">Files cleaned</string>
+    <string name="stat_removed">Metadata removed</string>
+    <string name="stat_converted">Files converted</string>
+    <string name="stat_saved">Saved by conversion</string>
+    <string name="stat_transfers">Files transferred</string>
+    <string name="stat_transferred">Data transferred</string>
+    <string name="stat_total">Total space gained</string>
+    <string name="stats_reset">Reset statistics</string>
+
+    <string name="sc_clean_short">Clean photos</string>
+    <string name="sc_clean_long">Clean photos &amp; videos</string>
+    <string name="sc_convert_short">Convert</string>
+    <string name="sc_convert_long">Convert / compress</string>
+    <string name="sc_share_short">Wi-Fi transfer</string>
+    <string name="sc_share_long">Wi-Fi transfer</string>
+    <string name="widget_desc">Open a Tidybox tool in one tap</string>
 </resources>
