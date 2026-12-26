@@ -1,0 +1,5 @@
+Tidybox 2.0
+• Photo cleaner: videos (MP4/MOV), before/after metadata preview, batch report.
+• Converter: custom size, HEIC to JPEG, batch rename (IMG_###), size comparison with % gain.
+• Wi-Fi transfer: QR code login, transfer history, auto-stop after inactivity.
+• Share to Tidybox from any app, widget, icon shortcuts, lifetime statistics.

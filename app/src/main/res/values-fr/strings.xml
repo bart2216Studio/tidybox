@@ -22,7 +22,7 @@
     <string name="unsupported">format non pris en charge</string>
 
     <string name="clean_title">Nettoyeur de photos</string>
-    <string name="clean_desc">Supprime la position GPS, le modèle d\'appareil, la date et autres données cachées. Les fichiers JPEG et PNG sont nettoyés sans aucune perte de qualité.</string>
+    <string name="clean_desc">Supprime la position GPS, le modèle d\'appareil, la date et autres données cachées des photos et des vidéos. Les fichiers JPEG, PNG et MP4/MOV sont nettoyés sans aucune perte de qualité.</string>
     <string name="scan_summary">%2$d avec position GPS · %3$d avec d\'autres métadonnées</string>
     <string name="clean_run">Nettoyer et enregistrer</string>
     <string name="removed">Supprimé : %s</string>
@@ -33,7 +33,7 @@
     <string name="meta_other">autres données</string>
 
     <string name="convert_title">Convertisseur et compresseur</string>
-    <string name="convert_desc">Convertissez, redimensionnez et compressez des images, ou fusionnez-les en un seul PDF. Les fichiers produits ne contiennent aucune métadonnée.</string>
+    <string name="convert_desc">Convertissez, redimensionnez et compressez des images (HEIC d\'iPhone inclus), ou fusionnez-les en un seul PDF. Les fichiers produits ne contiennent aucune métadonnée.</string>
     <string name="format_label">Format</string>
     <string name="quality">Qualité : %d %%</string>
     <string name="max_side">Plus grand côté (px)</string>
@@ -67,4 +67,77 @@
     <string name="log_badpin">PIN incorrect depuis %s</string>
     <string name="log_up">Reçu : %s</string>
     <string name="log_down">Envoyé : %s</string>
+
+    <!-- 2.0 -->
+    <string name="tab_stats">Stats</string>
+    <string name="choose_media">Choisir photos et vidéos</string>
+    <string name="details_show">Afficher le détail des métadonnées</string>
+    <string name="details_hide">Masquer le détail des métadonnées</string>
+    <string name="detail_before">Avant</string>
+    <string name="detail_after">Après</string>
+    <string name="detail_after_none">aucune métadonnée personnelle</string>
+    <string name="detail_more">… +%d autre(s) fichier(s)</string>
+    <string name="report_clean">Rapport : %1$d fichier(s) nettoyé(s) · %2$s de métadonnées supprimées · %3$d échec(s)</string>
+    <string name="reencoded">ré-encodé (format non nettoyable sans perte)</string>
+    <string name="lbl_gps">Position GPS</string>
+    <string name="lbl_make">Marque</string>
+    <string name="lbl_model">Modèle</string>
+    <string name="lbl_date">Date</string>
+    <string name="lbl_software">Logiciel</string>
+    <string name="lbl_artist">Auteur</string>
+    <string name="lbl_copyright">Copyright</string>
+    <string name="lbl_comment">Commentaire</string>
+    <string name="lbl_description">Description</string>
+    <string name="lbl_id">Identifiant unique</string>
+    <string name="lbl_thumb">Miniature intégrée</string>
+    <string name="video_ok">vidéo</string>
+
+    <string name="custom_size">Dimension personnalisée (px)</string>
+    <string name="custom_size_hint">ex. 1000 ou 1280x720</string>
+    <string name="custom_size_help">S\'inscrit dans la dimension, ratio conservé. Remplace les valeurs prédéfinies si rempli.</string>
+    <string name="custom_size_invalid">Dimension invalide. Utilisez 1000 ou 1280x720.</string>
+    <string name="rename_label">Motif du nom de sortie</string>
+    <string name="rename_hint">ex. IMG_###</string>
+    <string name="rename_help">### = compteur (001, 002…). {name} = nom d\'origine. Vide = nom d\'origine + _conv.</string>
+    <string name="conv_total">Total : %1$s → %2$s (%3$s)</string>
+    <string name="heic_unsupported">HEIC non pris en charge par cette version d\'Android (Android 9 ou plus requis)</string>
+
+    <string name="qr_label">Scannez avec l\'appareil photo de l\'autre appareil pour vous connecter (ni URL ni PIN à taper)</string>
+    <string name="qr_note">Le QR code ne marche qu\'une fois, puis un nouveau apparaît. Montrez-le uniquement à vos propres appareils.</string>
+    <string name="idle_label">Arrêter le serveur après inactivité</string>
+    <string name="idle_off">Désactivé</string>
+    <string name="idle_min">%d min</string>
+    <string name="idle_hint">S\'applique au prochain démarrage du serveur.</string>
+    <string name="server_expired">Serveur arrêté après %d min sans activité.</string>
+    <string name="history_title">Transferts récents</string>
+    <string name="history_empty">Aucun transfert pour l\'instant. L\'historique reste sur ce téléphone.</string>
+    <string name="history_clear">Effacer l\'historique</string>
+    <string name="hist_in">Reçu</string>
+    <string name="hist_out">Envoyé</string>
+    <string name="web_qr_used">Ce QR code a déjà été utilisé. Saisissez le PIN.</string>
+
+    <string name="share_to_title">Que faire de %d fichier(s) ?</string>
+    <string name="act_clean">Nettoyer les métadonnées</string>
+    <string name="act_convert">Convertir / compresser</string>
+    <string name="act_share">Partager en Wi-Fi</string>
+    <string name="no_image">Aucune image dans la sélection.</string>
+
+    <string name="stats_title">Statistiques</string>
+    <string name="stats_desc">Comptées sur ce téléphone uniquement. Rien n\'est envoyé.</string>
+    <string name="stat_cleaned">Fichiers nettoyés</string>
+    <string name="stat_removed">Métadonnées supprimées</string>
+    <string name="stat_converted">Fichiers convertis</string>
+    <string name="stat_saved">Gagné par la conversion</string>
+    <string name="stat_transfers">Fichiers transférés</string>
+    <string name="stat_transferred">Données transférées</string>
+    <string name="stat_total">Espace total gagné</string>
+    <string name="stats_reset">Réinitialiser les statistiques</string>
+
+    <string name="sc_clean_short">Nettoyer</string>
+    <string name="sc_clean_long">Nettoyer photos et vidéos</string>
+    <string name="sc_convert_short">Convertir</string>
+    <string name="sc_convert_long">Convertir / compresser</string>
+    <string name="sc_share_short">Transfert Wi-Fi</string>
+    <string name="sc_share_long">Transfert Wi-Fi</string>
+    <string name="widget_desc">Ouvrir un outil Tidybox en un geste</string>
 </resources>

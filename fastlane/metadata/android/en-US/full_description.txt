@@ -1,7 +1,9 @@
 Tidybox bundles three practical tools, fully offline, with no ads, no tracking and no account:
 
-• Photo cleaner: removes GPS, camera model, date and other metadata. JPEG and PNG are cleaned with no quality loss.
-• Converter / compressor: JPEG, PNG, WebP, or merge into a PDF, with quality and size controls.
-• Wi-Fi transfer: send or receive files with any browser on the same network, protected by a PIN code.
+• Photo & video cleaner: removes GPS, camera model, date and other metadata, with a before/after preview and a final report. JPEG, PNG and MP4/MOV are cleaned with no quality loss.
+• Converter / compressor: JPEG, PNG, WebP, HEIC to JPEG, or merge into a PDF. Preset or custom sizes, batch renaming (IMG_###), and a size comparison with the percentage saved.
+• Wi-Fi transfer: send or receive files with any browser on the same network. Log in by scanning a QR code or with a PIN, see recent transfers, and let the server stop itself after a period of inactivity.
+
+Also: share photos to Tidybox from any app, a home-screen widget, icon shortcuts and lifetime statistics (all kept on your phone).
 
 Dark interface, available in English and French. Wi-Fi transfer traffic uses HTTP (not encrypted): use a network you trust.
