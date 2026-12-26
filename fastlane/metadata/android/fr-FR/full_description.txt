@@ -1,7 +1,9 @@
 Tidybox réunit trois outils pratiques, 100 % hors cloud, sans pub, sans pistage, sans compte :
 
-• Nettoyeur de photos : supprime GPS, modèle d'appareil, date et autres métadonnées. JPEG et PNG sont nettoyés sans perte de qualité.
-• Convertisseur / compresseur : JPEG, PNG, WebP, ou fusion en PDF, avec réglage de la qualité et de la taille.
-• Transfert Wi-Fi : envoyez ou recevez des fichiers avec n'importe quel navigateur du même réseau, protégé par un code PIN.
+• Nettoyeur de photos et vidéos : supprime GPS, modèle d'appareil, date et autres métadonnées, avec aperçu avant/après et rapport final. JPEG, PNG et MP4/MOV sont nettoyés sans perte de qualité.
+• Convertisseur / compresseur : JPEG, PNG, WebP, HEIC vers JPEG, ou fusion en PDF. Tailles prédéfinies ou personnalisées, renommage par lot (IMG_###), comparatif de taille avec le pourcentage gagné.
+• Transfert Wi-Fi : envoyez ou recevez des fichiers avec n'importe quel navigateur du même réseau. Connexion par QR code ou par code PIN, historique des transferts récents, arrêt automatique du serveur après inactivité.
+
+Aussi : partage de photos vers Tidybox depuis toute app, widget d'écran d'accueil, raccourcis d'icône et statistiques globales (conservées sur votre téléphone).
 
 Interface sombre, disponible en anglais et en français. Le trafic du transfert Wi-Fi est en HTTP (non chiffré) : utilisez un réseau de confiance.
