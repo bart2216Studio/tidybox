@@ -1,0 +1,5 @@
+Tidybox 2.0
+• Nettoyeur : vidéos (MP4/MOV), aperçu avant/après des métadonnées, rapport de lot.
+• Convertisseur : dimension personnalisée, HEIC vers JPEG, renommage par lot (IMG_###), comparatif de taille avec % de gain.
+• Transfert Wi-Fi : connexion par QR code, historique, arrêt automatique après inactivité.
+• Partager vers Tidybox depuis toute app, widget, raccourcis d'icône, statistiques globales.
